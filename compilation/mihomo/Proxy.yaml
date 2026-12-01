@@ -60,21 +60,6 @@ payload:
   - +.gcdn.co
   - +.gcore.com
   - +.gcore.pro
-  - +.pagecdn.com
-  - +.pagecdn.io
-  - +.stackpath.com
-  - +.stackpath.dev
-  - +.vrcdn.cloud
-  - +.vrcdn.live
-  - +.vrcdn.video
-  - +.cdn77.com
-  - +.cdn77.org
-  - +.imgix.com
-  - +.imgix.net
-  - +.esm.run
-  - +.jsdelivr.com
-  - +.jsdelivr.net
-  - +.quantil.com
   - +.ak1.net
   - +.aka-ai.com
   - +.aka-ai.net
@@ -197,6 +182,28 @@ payload:
   - +.workers.dev
   - +.cf-ipfs.com
   - +.cloudflare-ipfs.com
+  - +.imgix.com
+  - +.imgix.net
+  - +.esm.run
+  - +.jsdelivr.com
+  - +.jsdelivr.net
+  - +.delvenetworks.com
+  - +.limelight.com
+  - +.lldns.net
+  - +.llnw-trials.com
+  - +.llnw.com
+  - +.llnw.net
+  - +.llnwd.net
+  - +.llnwi.net
+  - +.pagecdn.com
+  - +.pagecdn.io
+  - +.stackpath.com
+  - +.stackpath.dev
+  - +.vrcdn.cloud
+  - +.vrcdn.live
+  - +.vrcdn.video
+  - +.cdn77.com
+  - +.cdn77.org
   - +.fastly-edge.com
   - +.fastly-insights.com
   - +.fastly-terrarium.com
@@ -206,14 +213,7 @@ payload:
   - +.fastlydns.net
   - +.fastlylabs.com
   - +.fastlylb.net
-  - +.delvenetworks.com
-  - +.limelight.com
-  - +.lldns.net
-  - +.llnw-trials.com
-  - +.llnw.com
-  - +.llnw.net
-  - +.llnwd.net
-  - +.llnwi.net
+  - +.quantil.com
   - +.akamai.co.kr
   - +.one.one.one
   - +.accdn.com.cn
@@ -260,6 +260,13 @@ payload:
   - bytedance.map.fastly.net
   - +.capcut.com
   - +.capcutcdn-us.com
+  - +.coze.com
+  - +.marscode.com
+  - +.trae.ai
+  - +.cici.com
+  - +.ciciai.com
+  - +.ciciaicdn.com
+  - +.dola.com
   - +.bytedapm.com
   - +.muscdn.com
   - +.musical.ly
@@ -299,13 +306,6 @@ payload:
   - roovza.inapps.appsflyersdk.com
   - roovza.launches.appsflyersdk.com
   - roovza.skadsdk.appsflyersdk.com
-  - +.coze.com
-  - +.marscode.com
-  - +.trae.ai
-  - +.cici.com
-  - +.ciciai.com
-  - +.ciciaicdn.com
-  - +.dola.com
   - yt3.googleusercontent.com
   - +.youtube
   - +.youtube.ru
@@ -1353,11 +1353,6 @@ payload:
   - +.browser.events.data.msn.com
   - +.xboxlive.cn
   - google-ohttp-relay-safebrowsing.fastly-edge.com
-  - alt7-mtalk.google.com
-  - alt8-mtalk.google.com
-  - mtalk-dev.google.com
-  - mtalk-staging.google.com
-  - mtalk4.google.com
   - ai.google.dev
   - alkalicore-pa.clients6.google.com
   - alkalimakersuite-pa.clients6.google.com
@@ -1374,6 +1369,7 @@ payload:
   - notebooklm.googleapis.com
   - antigravity-pa.googleapis.com
   - antigravity.googleapis.com
+  - android.googlesource.com
   - scholar.google.ae
   - scholar.google.at
   - scholar.google.be
@@ -1450,11 +1446,6 @@ payload:
   - scholar.google.sk
   - scholar.googleusercontent.com
   - scholar.l.google.com
-  - android.googlesource.com
-  - publicca.googleapis.com
-  - preprod-publicca.googleapis.com
-  - clients1.google.com
-  - pki.google.com
   - firebase.googleapis.com
   - firebaseappcheck.googleapis.com
   - firebaseappdistribution.googleapis.com
@@ -1466,6 +1457,15 @@ payload:
   - firebaseinstallations.googleapis.com
   - firebaseperusertopics-pa.googleapis.com
   - firebaseremoteconfig.googleapis.com
+  - publicca.googleapis.com
+  - preprod-publicca.googleapis.com
+  - clients1.google.com
+  - pki.google.com
+  - alt7-mtalk.google.com
+  - alt8-mtalk.google.com
+  - mtalk-dev.google.com
+  - mtalk-staging.google.com
+  - mtalk4.google.com
   - +.chrome
   - +.dclk
   - +.gbiz
@@ -1507,39 +1507,6 @@ payload:
   - +.google.cz
   - +.google.de
   - +.google.dj
-  - +.opensourceinsights.dev
-  - +.opensourceinsight.dev
-  - +.deps.info
-  - +.deps.dev
-  - +.firebaseio.com
-  - +.firebaseapp.com
-  - +.firebase.io
-  - +.firebase.dev
-  - +.firebase.com
-  - +.crashlytics.com
-  - +.xn--p8j9a0d9c9a.xn--q9jyb4c
-  - +.new.day
-  - +.iam.soy
-  - +.hey.boo
-  - +.get.rsvp
-  - +.get.page
-  - +.get.new
-  - +.get.how
-  - +.get.dev
-  - +.get.app
-  - +.crr.com
-  - +.charlestonroadregistry.com
-  - +.golang.org
-  - +.golang.net
-  - +.golang.com
-  - +.godoc.org
-  - +.go.dev
-  - +.go-lang.org
-  - +.go-lang.net
-  - +.go-lang.com
-  - +.androidify.com
-  - +.android.com
-  - +.google.ad
   - +.slides.new
   - +.sheets.new
   - +.google.dk
@@ -1731,6 +1698,7 @@ payload:
   - +.googlecert.net
   - +.googlecode.com
   - +.googlecommerce.com
+  - +.blogspot.fi
   - +.googledanmark.com
   - +.googledomains.com
   - +.googledrive.com
@@ -1832,6 +1800,7 @@ payload:
   - +.schemer.com
   - +.screenwisetrends.com
   - +.screenwisetrendspanel.com
+  - +.google.am
   - +.google.bj
   - +.solveforx.com
   - +.stadia.dev
@@ -1890,6 +1859,63 @@ payload:
   - +.xn--gogl-1nd42e.com
   - +.xplr.co
   - +.zukunftswerkstatt.de
+  - +.gemma.ai
+  - +.ai.studio
+  - +.deepmind.com
+  - +.google.ad
+  - +.v8project.org
+  - +.v8.dev
+  - +.kaggleusercontent.com
+  - +.kaggle.net
+  - +.kaggle.io
+  - +.kaggle.com
+  - +.googleplay.com
+  - +.xn--ngstr-lra8j.com
+  - +.dartpad.dev
+  - +.dartlang.org
+  - +.dart.dev
+  - +.blogspot.mk
+  - +.google.ae
+  - +.android.com
+  - +.androidify.com
+  - +.fastlane.ci
+  - +.fastlane.tools
+  - +.flutter.dev
+  - +.flutterapp.com
+  - +.pub.dev
+  - +.go-lang.com
+  - +.go-lang.net
+  - +.go-lang.org
+  - +.go.dev
+  - +.godoc.org
+  - +.golang.com
+  - +.golang.net
+  - +.golang.org
+  - +.charlestonroadregistry.com
+  - +.crr.com
+  - +.get.app
+  - +.get.dev
+  - +.get.how
+  - +.get.new
+  - +.get.page
+  - +.get.rsvp
+  - +.hey.boo
+  - +.iam.soy
+  - +.new.day
+  - +.xn--p8j9a0d9c9a.xn--q9jyb4c
+  - +.crashlytics.com
+  - +.firebase.com
+  - +.firebase.dev
+  - +.firebase.io
+  - +.firebaseapp.com
+  - +.firebaseio.com
+  - +.blogspot.md
+  - +.deps.dev
+  - +.deps.info
+  - +.opensourceinsight.dev
+  - +.opensourceinsights.dev
+  - +.polymer-project.org
+  - +.polymerproject.org
   - +.blogspot.nl
   - +.blogspot.mx
   - +.blogspot.ae
@@ -1942,54 +1968,26 @@ payload:
   - +.blogspot.kr
   - +.blogspot.li
   - +.blogspot.lt
-  - +.blogspot.fi
-  - +.blogspot.md
-  - +.blogspot.mk
-  - +.flutter.dev
-  - +.flutterapp.com
-  - +.pub.dev
-  - +.googleplay.com
-  - +.xn--ngstr-lra8j.com
-  - +.kaggle.com
-  - +.kaggle.io
-  - +.kaggle.net
-  - +.kaggleusercontent.com
-  - +.dart.dev
-  - +.dartlang.org
-  - +.dartpad.dev
-  - +.fastlane.ci
-  - +.fastlane.tools
-  - +.gemma.ai
-  - +.ai.studio
-  - +.deepmind.com
-  - +.google.am
-  - +.polymer-project.org
-  - +.polymerproject.org
-  - +.v8.dev
-  - +.v8project.org
-  - +.google.ae
-  - +.google.co.zm
-  - +.blogspot.com.es
-  - +.google.co.ao
-  - +.blogspot.co.at
-  - +.blogspot.co.id
-  - +.blogspot.co.il
-  - +.blogspot.co.ke
-  - +.blogspot.co.nz
-  - +.blogspot.co.uk
-  - +.blogspot.co.za
-  - +.blogspot.com.by
-  - +.blogspot.com.ar
-  - +.blogspot.com.tr
-  - +.blogspot.com.uy
-  - +.blogspot.com.au
-  - +.blogspot.com.cy
-  - +.blogspot.com.ee
-  - +.blogspot.com.eg
-  - +.blogspot.com.mt
-  - +.blogspot.com.ng
-  - +.blogspot.com.co
   - +.blogspot.com.br
+  - +.blogspot.com.co
+  - +.blogspot.com.ng
+  - +.blogspot.com.mt
+  - +.blogspot.com.es
+  - +.blogspot.com.eg
+  - +.blogspot.com.ee
+  - +.blogspot.com.cy
+  - +.blogspot.com.au
+  - +.blogspot.com.uy
+  - +.blogspot.com.tr
+  - +.blogspot.com.ar
+  - +.blogspot.com.by
+  - +.blogspot.co.za
+  - +.blogspot.co.uk
+  - +.blogspot.co.nz
+  - +.blogspot.co.ke
+  - +.blogspot.co.il
+  - +.blogspot.co.id
+  - +.blogspot.co.at
   - +.womenwill.com.br
   - +.thinkquarterly.co.uk
   - +.howtogetmo.co.uk
@@ -2032,16 +2030,14 @@ payload:
   - +.google.com.gt
   - +.google.com.gi
   - +.google.com.gh
+  - +.google.com.fj
   - +.google.com.et
   - +.google.com.eg
   - +.google.com.ec
   - +.google.com.do
   - +.google.com.cy
-  - +.google.com.fj
   - +.google.com.cu
   - +.google.com.co
-  - +.google.co.bw
-  - +.google.co.ck
   - +.google.com.bz
   - +.google.com.br
   - +.google.com.bo
@@ -2054,6 +2050,7 @@ payload:
   - +.google.com.ag
   - +.google.com.af
   - +.google.co.zw
+  - +.google.co.zm
   - +.google.co.za
   - +.google.co.vi
   - +.google.co.ve
@@ -2073,6 +2070,9 @@ payload:
   - +.google.co.il
   - +.google.co.id
   - +.google.co.cr
+  - +.google.co.ck
+  - +.google.co.bw
+  - +.google.co.ao
   - +.google.cn
   - +.g.cn
   - +.gkecnapps.cn
@@ -2239,13 +2239,11 @@ payload:
   - www.gstatic.com
   - www.pxcc.com
   - redirector.c.play.google.com
-  - alt1-mtalk.google.com
-  - alt2-mtalk.google.com
-  - alt3-mtalk.google.com
-  - alt4-mtalk.google.com
-  - alt5-mtalk.google.com
-  - alt6-mtalk.google.com
-  - mtalk.google.com
+  - crashlyticsreports-pa.googleapis.com
+  - firebase-settings.crashlytics.com
+  - firebaselogging-pa.googleapis.com
+  - firebaselogging.googleapis.com
+  - update.crashlytics.com
   - pki-goog.l.google.com
   - c.pki.goog
   - i.pki.goog
@@ -2253,11 +2251,13 @@ payload:
   - crl.pki.goog
   - crls.pki.goog
   - ocsp.pki.goog
-  - crashlyticsreports-pa.googleapis.com
-  - firebase-settings.crashlytics.com
-  - firebaselogging-pa.googleapis.com
-  - firebaselogging.googleapis.com
-  - update.crashlytics.com
+  - alt1-mtalk.google.com
+  - alt2-mtalk.google.com
+  - alt3-mtalk.google.com
+  - alt4-mtalk.google.com
+  - alt5-mtalk.google.com
+  - alt6-mtalk.google.com
+  - mtalk.google.com
   - +.play-fe.googleapis.com
   - +.play-games.googleusercontent.com
   - +.play-lh.googleusercontent.com
@@ -6928,7 +6928,6 @@ payload:
   - +.apple
   - +.amazon
   - +.jetbrains.ru
-  - +.synaptic.net
   - +.12joursdecadeauxdeitunes.com
   - +.1337x.gd
   - +.1337x.is
@@ -14270,6 +14269,7 @@ payload:
   - +.fortnite.com
   - +.fortuneinsight.com
   - +.xvidios.blog
+  - +.fosebook.com
   - +.fotiolia.com
   - +.fotoiia.com
   - +.fotolia-noticias.com
@@ -17520,10 +17520,10 @@ payload:
   - +.jijiji.ca
   - +.jilhub.com
   - +.jimeng22.com
+  - +.jira-tcsbank.ru
+  - +.jira.com
   - +.12diasderegalosdeitunes.pe
-  - +.fosebook.com
-  - +.jitsi.org
-  - +.jiuse.ai
+  - +.visaeverywhereshop.com
   - +.jiuse.icu
   - +.jiuse.io
   - +.jiuse6666.com
@@ -20007,7 +20007,6 @@ payload:
   - +.newbienudes.com
   - +.newbrazz.com
   - +.willberiess.ru
-  - +.jira-tcsbank.ru
   - +.newdrediscount.com
   - +.neweconomyforum.com
   - +.newenergyfinance.com
@@ -23674,6 +23673,7 @@ payload:
   - +.snjulebu.com
   - +.watch-my-gf.com
   - +.snk-corp.info
+  - +.snkesports.com
   - +.snkplaymore.info
   - +.snmc.io
   - +.snow.me
@@ -24317,7 +24317,7 @@ payload:
   - +.symauth.com
   - +.symcb.com
   - +.symcd.com
-  - +.jira.com
+  - +.synaptic.net
   - +.synology.com
   - +.synology.me
   - +.synologydownload.com
@@ -24722,6 +24722,7 @@ payload:
   - +.tiava1.com
   - +.tiaz.site
   - +.tiberiumalliances.com
+  - +.jitsi.org
   - +.tiburon.com
   - +.tickdata.com
   - +.tictoc.video
@@ -25822,7 +25823,7 @@ payload:
   - +.visaeurope.ch
   - +.visaeurope.lu
   - +.visaeurope.si
-  - +.visaeverywhereshop.com
+  - +.jiuse.ai
   - +.visafintechfasttrack.com
   - +.visafulfillment.com
   - +.visagiftcard.us
