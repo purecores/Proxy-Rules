@@ -29,6 +29,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 import yaml  # pyyaml
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rule_opt  # noqa: E402
+
 # ── Repo root ─────────────────────────────────────────────────────────────────
 
 ROOT = os.environ.get("GITHUB_WORKSPACE") or os.path.abspath(
@@ -87,14 +90,14 @@ PLAIN, REGEX, DOMAIN, FULL = 0, 1, 2, 3
 
 
 def encode_geosite_list(entries: list) -> bytes:
-    """entries: [(code, [(dtype, value), ...]), ...]"""
-    out = b""
+    """entries: [(code, [(dtype, value), ...]), ...] (O(N) bytearray builder)"""
+    out = bytearray()
     for code, domains in entries:
-        gs = pb_str(1, code.upper())
+        gs = bytearray(pb_str(1, code.upper()))
         for dtype, val in domains:
-            gs += pb_msg(2, pb_varint(1, dtype) + pb_str(2, val))
-        out += pb_msg(1, gs)
-    return out
+            gs.extend(pb_msg(2, pb_varint(1, dtype) + pb_str(2, val)))
+        out.extend(pb_msg(1, bytes(gs)))
+    return bytes(out)
 
 
 # ── GeoIP protobuf ────────────────────────────────────────────────────────────
@@ -104,14 +107,14 @@ def encode_geosite_list(entries: list) -> bytes:
 
 
 def encode_geoip_list(entries: list) -> bytes:
-    """entries: [(code, [(ip_bytes, prefix), ...]), ...]"""
-    out = b""
+    """entries: [(code, [(ip_bytes, prefix), ...]), ...] (O(N) bytearray builder)"""
+    out = bytearray()
     for code, cidrs in entries:
-        gi = pb_str(1, code.upper())
+        gi = bytearray(pb_str(1, code.upper()))
         for ip_b, prefix in cidrs:
-            gi += pb_msg(2, pb_bytes(1, ip_b) + pb_varint(2, prefix))
-        out += pb_msg(1, gi)
-    return out
+            gi.extend(pb_msg(2, pb_bytes(1, ip_b) + pb_varint(2, prefix)))
+        out.extend(pb_msg(1, bytes(gi)))
+    return bytes(out)
 
 
 # ── Rule parsers ──────────────────────────────────────────────────────────────
@@ -171,7 +174,7 @@ def parse_ip_rule(rule: str):
 def load_payload(content: str) -> list:
     """Extract and validate a rule list from a YAML source."""
     try:
-        data = yaml.safe_load(content)
+        data = rule_opt.fast_yaml_load(content)
     except yaml.YAMLError as exc:
         raise ValueError(f"invalid YAML payload: {exc}") from exc
     if isinstance(data, dict):
@@ -286,6 +289,8 @@ def collect_domains(urls: list, label: str) -> list:
                 continue
             parsed = parse_domain_rule(rule)
             if parsed:
+                if label == "DIRECT" and parsed == (DOMAIN, "micu.hk"):
+                    continue
                 parsed_count += 1
                 if parsed not in seen:
                     seen.add(parsed)
@@ -294,6 +299,10 @@ def collect_domains(urls: list, label: str) -> list:
                                "sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
                                "source_rules": len(source_rules), "accepted_rules": parsed_count})
         print(f"    source_rules={len(source_rules):,}, domain_rules={parsed_count:,}, unique_total={len(domains):,}")
+    before = len(domains)
+    domains = rule_opt.prune_dat_domains(domains, domain_type=DOMAIN, full_type=FULL)
+    if len(domains) != before:
+        print(f"    pruned {before - len(domains):,} redundant subdomains -> {len(domains):,}")
     return domains
 
 
@@ -323,6 +332,10 @@ def collect_cidrs(urls: list, label: str) -> list:
                                "sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
                                "source_rules": len(source_rules), "accepted_rules": parsed_count})
         print(f"    source_rules={len(source_rules):,}, cidr_rules={parsed_count:,}, unique_total={len(cidrs):,}")
+    before = len(cidrs)
+    cidrs = rule_opt.collapse_dat_cidrs(cidrs)
+    if len(cidrs) != before:
+        print(f"    collapsed {before - len(cidrs):,} adjacent/overlapping CIDRs -> {len(cidrs):,}")
     return cidrs
 
 

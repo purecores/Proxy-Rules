@@ -50,6 +50,20 @@ class ShadowrocketRuleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             normalize_rule("invalid-cidr", "IP-CIDR")
 
+    def test_prune_shadowrocket_rules_removes_subsumed_and_collapses_cidr(self):
+        rules = [
+            "DOMAIN-SUFFIX,example.com",
+            "DOMAIN-SUFFIX,a.example.com",
+            "DOMAIN,b.example.com",
+            "DOMAIN,keep.org",
+            "IP-CIDR,10.0.0.0/25",
+            "IP-CIDR,10.0.0.128/25",
+        ]
+        self.assertEqual(
+            build_shadowrocket.rule_opt.prune_shadowrocket_rules(rules),
+            ["DOMAIN-SUFFIX,example.com", "DOMAIN,keep.org", "IP-CIDR,10.0.0.0/24"],
+        )
+
 
 class FetchManyTests(unittest.TestCase):
     def test_preserves_configured_order(self):

@@ -13,6 +13,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rule_opt  # noqa: E402
+
 ROOT = Path(os.environ.get("GITHUB_WORKSPACE", Path(__file__).resolve().parents[1]))
 SOURCE_DIR = ROOT / "config" / "sources" / "shadowrocket"
 OUT_DIR = ROOT / "compilation" / "shadowrocket"
@@ -70,7 +73,7 @@ def fetch_many(urls: list[str], retries: int = 3) -> list[bytes]:
 
 def load_rules(content: bytes, url: str) -> list[str]:
     try:
-        data = yaml.safe_load(content)
+        data = rule_opt.fast_yaml_load(content)
     except yaml.YAMLError as exc:
         raise ValueError(f"invalid YAML from {url}: {exc}") from exc
     rules = data.get("payload", data.get("rules")) if isinstance(data, dict) else data
@@ -140,13 +143,16 @@ def build_one(path: Path, audit_sources: list[dict]) -> tuple[Path, int]:
             if rule not in seen:
                 seen.add(rule)
                 rules.append(rule)
+    before = len(rules)
+    rules = rule_opt.prune_shadowrocket_rules(rules)
     if not rules:
         raise ValueError(f"no rules produced for {path}")
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(output.suffix + ".tmp")
     temporary.write_text("\n".join(rules) + "\n", encoding="utf-8", newline="\n")
     temporary.replace(output)
-    print(f"  -> {output} ({len(rules):,} rules)")
+    saved = before - len(rules)
+    print(f"  -> {output} ({len(rules):,} rules, pruned {saved:,})")
     return output, len(rules)
 
 

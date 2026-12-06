@@ -23,9 +23,6 @@ require_cmd() {
   }
 }
 
-require_cmd curl
-require_cmd jq
-require_cmd yq
 require_cmd python3
 
 # Check mihomo
@@ -37,37 +34,6 @@ if ! command -v "${MIHOMO_BIN}" >/dev/null 2>&1; then
     exit 1
   fi
 fi
-
-# curl opts to avoid hangs
-CURL_COMMON_ARGS=(
-  -fsSL
-  --retry 3
-  --retry-delay 2
-  --retry-all-errors
-  --connect-timeout 10
-  --max-time 180
-)
-
-# Read URLs from txt (ignore empty lines and comment lines starting with #)
-read_urls() {
-  local file="$1"
-  awk '
-    { gsub(/\r$/, "", $0) }
-    NF == 0 { next }
-    $1 ~ /^#/ { next }
-    { print $0 }
-  ' "${file}"
-}
-
-# Extract payload/rules to JSON array
-extract_payload_json_array() {
-  local yaml_file="$1"
-  yq -e '(.payload // .rules) | (type == "!!seq" and length > 0)' "${yaml_file}" >/dev/null || {
-    echo "ERROR: invalid or empty rules YAML: ${yaml_file}" >&2
-    return 1
-  }
-  yq -o=json '.payload // .rules' "${yaml_file}"
-}
 
 # Detect behavior for mrs compile
 detect_behavior() {
@@ -90,60 +56,13 @@ merge_one_group() {
     exit 1
   fi
 
-  echo "==> Merging ${name}"
-  echo "    txt : ${txt_file}"
-  echo "    yaml: ${out_yaml}"
-
-  local tmp_dir
-  tmp_dir="$(mktemp -d)"
-  cleanup() { rm -rf "${tmp_dir}" || true; }
-  trap cleanup RETURN
-
-  local payload_arrays_file="${tmp_dir}/payload_arrays.jsonl"
-  : > "${payload_arrays_file}"
-
-  local idx=0
-  while IFS= read -r url || [[ -n "${url}" ]]; do
-    [[ -n "${url}" ]] || continue
-    idx=$((idx + 1))
-    local dl="${tmp_dir}/${name}_${idx}.yaml"
-    echo "  - Download[${idx}]: ${url}"
-    if [[ "${url}" == local://personal/* ]]; then
-      cp "${ROOT_DIR}/config/personal/${url#local://personal/}" "${dl}"
-    else
-      curl "${CURL_COMMON_ARGS[@]}" "${url}" -o "${dl}"
-    fi
-    extract_payload_json_array "${dl}" >> "${payload_arrays_file}"
-  done < <(read_urls "${txt_file}")
-  if [[ "$idx" -eq 0 ]]; then
-    echo "ERROR: no source URLs configured in ${txt_file}" >&2
-    return 1
-  fi
-
-  echo "==> Dedup & Write ${name} (awk keep-order)"
-  # 1) flatten jsonl arrays to one rule per line
-  # 2) awk stable dedup (keep first occurrence)
-  # 3) rebuild as {payload:[...]} and output YAML (overwrite)
+  echo "==> Merging & pruning ${name}"
   local tmp_yaml="${out_yaml}.tmp"
   local tmp_mrs="${out_mrs}.tmp"
   rm -f "${tmp_yaml}" "${tmp_mrs}"
-  jq -r '.[]' "${payload_arrays_file}" \
-    | awk 'NF && !seen[$0]++' \
-    | jq -Rn '{payload: [inputs]}' \
-    | yq -P -o=yaml '.' - > "${tmp_yaml}"
 
-  # post-process: only for Direct.yaml
-  # remove exact micu.hk in DOMAIN-SUFFIX rules (do NOT match tv.micu.hk)
-  if [[ "${name}" == "Direct" ]]; then
-    yq -i '
-      .payload |= map(select((.|tostring|sub("^\\s+";"")|sub("\\s+$";"")) != "+.micu.hk"))
-    ' "${tmp_yaml}"
-  fi
-  yq -e '.payload | (type == "!!seq" and length > 0)' "${tmp_yaml}" >/dev/null || {
-    echo "ERROR: generated ${name} payload is empty" >&2
-    rm -f "${tmp_yaml}" "${tmp_mrs}"
-    return 1
-  }
+  python3 "${ROOT_DIR}/scripts/build_mihomo_merge.py" "${name}" "${txt_file}" "${tmp_yaml}"
+
   echo "==> Compile ${name}"
   local behavior
   behavior="$(detect_behavior "${tmp_yaml}")"

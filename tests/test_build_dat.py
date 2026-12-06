@@ -50,6 +50,20 @@ class RuleParserTests(unittest.TestCase):
         self.assertTrue(site.startswith(b"\x0a"))
         self.assertTrue(geoip.startswith(b"\x0a"))
 
+    def test_domain_subsumption_and_cidr_collapse(self):
+        pruned = build_dat.rule_opt.prune_dat_domains([
+            (build_dat.DOMAIN, "example.com"),
+            (build_dat.DOMAIN, "sub.example.com"),
+            (build_dat.FULL, "api.example.com"),
+            (build_dat.FULL, "other.org"),
+        ])
+        self.assertEqual(pruned, [(build_dat.DOMAIN, "example.com"), (build_dat.FULL, "other.org")])
+        collapsed = build_dat.rule_opt.collapse_dat_cidrs([
+            (ipaddress.ip_address("192.0.2.0").packed, 25),
+            (ipaddress.ip_address("192.0.2.128").packed, 25),
+        ])
+        self.assertEqual(collapsed, [(ipaddress.ip_address("192.0.2.0").packed, 24)])
+
 
 class FetchManyTests(unittest.TestCase):
     def test_preserves_configured_order(self):
